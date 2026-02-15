@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<fx:root maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" type="HBox" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+    <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0">
+       <children>
+          <VBox alignment="CENTER" fillWidth="false" prefHeight="200.0" prefWidth="300.0">
+             <children>
+               <HBox prefHeight="30.0" prefWidth="300.0">
+                  <children>
+                     <TextField fx:id="modelLabel" disable="true" prefWidth="200.0" />
+                     <Button fx:id="modelSelectionButton" mnemonicParsing="false" onMouseClicked="#promptForFile" prefWidth="90.0" text="Select model">
+                        <HBox.margin>
+                           <Insets left="8.0" />
+                        </HBox.margin>
+                     </Button>
+                  </children>
+                  <VBox.margin>
+                     <Insets bottom="20.0" />
+                  </VBox.margin>
+               </HBox>
+               <HBox prefHeight="30.0" prefWidth="300.0">
+                  <children>
+                     <TextField fx:id="imageSize" disable="true" prefWidth="200.0" promptText="Image size ..." />
+                     <Button fx:id="imageSizeButton" disable="true" mnemonicParsing="false" onMouseClicked="#registerImageSize" prefWidth="90.0" text="Submit">
+                        <HBox.margin>
+                           <Insets left="8.0" />
+                        </HBox.margin>
+                     </Button>
+                  </children>
+                  <VBox.margin>
+                     <Insets bottom="20.0" />
+                  </VBox.margin>
+               </HBox>
+                <Button fx:id="makePredictionButton" disable="true" mnemonicParsing="false" onMouseClicked="#handlePrediction" text="Make prediction" />
+               <Label fx:id="annotationProcessingLabel">
+                  <padding>
+                     <Insets bottom="5.0" top="50.0" />
+                  </padding>
+               </Label>
+               <ProgressBar fx:id="progressBar" prefWidth="200.0" progress="0.0">
+                  <VBox.margin>
+                     <Insets />
+                  </VBox.margin>
+               </ProgressBar>
+               <Label fx:id="percentLabel" />
+               <Button fx:id="viewResults" mnemonicParsing="false" onMouseClicked="#openResultsScene" text="View results" />
+             </children>
+          </VBox>
+       </children>
+    </HBox>
+</fx:root>
