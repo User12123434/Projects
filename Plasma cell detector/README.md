@@ -39,7 +39,7 @@ Afterwards, find the section for "PyTorch" (which is labeled default) and press 
 
 
 ## Using the extension
-Please find the .jar file within the [build folder](https://github.com/KristianJon/MasterThesis/tree/main/QuPath%20Extension/qupath-extension-template/build/libs). The user simply needs to drag this file onto their QuPath-program and restart. Afterwards, the extension should be available through "Extensions -> Plasma Cell Detector". 
+Please find the .jar file within the [build folder](https://github.com/User12123434/Projects/tree/main/Plasma%20cell%20detector/build/libs). The user simply needs to drag this file onto their QuPath-program and restart. Afterwards, the extension should be available through "Extensions -> Plasma Cell Detector". 
 
 <img width="242" height="174" alt="image" src="https://github.com/user-attachments/assets/3cb24f9a-465e-4cdc-a1bc-9e818dd4f1e1" />
 
