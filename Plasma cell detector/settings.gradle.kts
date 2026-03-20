@@ -8,6 +8,7 @@ pluginManagement {
 }
 
 // TODO: Specify which version of QuPath the extension is targeting here
+//version = "0.7.0-rc1"
 qupath {
     version = "0.6.0"
 }

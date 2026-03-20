@@ -1,4 +1,4 @@
-package qupath.ext.template.ui;
+package qupath.ext.template.ui.dto;
 
 /**
  * Record class used to hold summary details after running prediction on selected

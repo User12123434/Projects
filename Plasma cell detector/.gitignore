@@ -16,6 +16,7 @@ out/
 gradle.properties
 .gradle/
 gradle.properties
+build/
 
 # Eclipse
 .settings/

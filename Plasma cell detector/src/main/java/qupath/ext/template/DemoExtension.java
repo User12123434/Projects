@@ -1,6 +1,5 @@
 package qupath.ext.template;
 
-import ai.djl.Device;
 import javafx.scene.Scene;
 import javafx.scene.control.MenuItem;
 import javafx.scene.input.KeyCode;
@@ -8,15 +7,25 @@ import javafx.stage.Stage;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import qupath.ext.template.errorHandling.ErrorHandling;
+import qupath.ext.template.stageManager.StageManager;
 import qupath.ext.template.ui.ActiveLearningController;
 import qupath.ext.template.ui.PredictionController;
 import qupath.fx.dialogs.Dialogs;
 import qupath.lib.common.Version;
 import qupath.lib.gui.QuPathGUI;
 import qupath.lib.gui.extensions.QuPathExtension;
+import qupath.lib.gui.viewer.QuPathViewer;
+import qupath.lib.gui.viewer.QuPathViewerListener;
+import qupath.lib.images.ImageData;
+import qupath.lib.objects.PathObject;
+import qupath.lib.objects.classes.PathClass;
+import qupath.lib.objects.hierarchy.events.PathObjectSelectionListener;
+import qupath.lib.objects.hierarchy.events.PathObjectSelectionModel;
 
-import java.awt.event.KeyEvent;
+import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.util.Collection;
 import java.util.ResourceBundle;
 
 
@@ -88,10 +97,30 @@ public class DemoExtension implements QuPathExtension {
 		}
 		isInstalled = true;
 		addMenuItem(qupath);
+        createClassificationsInQuPath();
+        registerMouseClicksOnPredictionBoxes();
 	}
 
+    public static void createClassificationsInQuPath() {
+        PathClass verifiedPlasmaCellClass = PathClass.getInstance("Verified plasma cell");
 
-	/**
+        PathClass notPlasmaCellClass = PathClass.getInstance("Not plasma cell");
+
+        var existingPathClasses = QuPathGUI.getInstance().getAvailablePathClasses();
+
+        if(!existingPathClasses.contains(verifiedPlasmaCellClass)){
+            existingPathClasses.add(verifiedPlasmaCellClass);
+            logger.info("Class 'verified plasma cell' was not persisted");
+        }
+
+        if(!existingPathClasses.contains(notPlasmaCellClass)){
+            existingPathClasses.add(notPlasmaCellClass);
+            logger.info("Class 'not plasma cell' was not persisted");
+        }
+    }
+
+
+    /**
 	 * Demo showing how a new command can be added to a QuPath menu.
 	 * @param qupath The QuPath GUI
 	 */
@@ -99,66 +128,44 @@ public class DemoExtension implements QuPathExtension {
 		var menu = qupath.getMenu("Extensions>" + EXTENSION_NAME, true);
         MenuItem activeLearningItem = new MenuItem("Active learning");
 		MenuItem predictionItem = new MenuItem("Prediction");
-		predictionItem.setOnAction(e -> createPredictionStage());
-        activeLearningItem.setOnAction(e -> createActiveLearningStage());
+        predictionItem.setOnAction(e -> StageManager.getInstance().createPredictionStage());
+        activeLearningItem.setOnAction(e -> StageManager.getInstance().createActiveLearningStage());
+//		predictionItem.setOnAction(e -> createPredictionStage());
+//        activeLearningItem.setOnAction(e -> createActiveLearningStage());
 		menu.getItems().addAll(predictionItem, activeLearningItem);
 	}
 
-	/**
-	 * Creating a new stage with a JavaFX FXML interface.
-	 */
-	private void createPredictionStage() {
-		if (predictionStage == null) {
-			try {
-				predictionStage = new Stage();
-				Scene scene = new Scene(PredictionController.createInstance());
-				predictionStage.initOwner(QuPathGUI.getInstance().getStage());
-				predictionStage.setTitle(resources.getString("stage.title"));
-				predictionStage.setScene(scene);
-				predictionStage.setResizable(false);
-			} catch (IOException e) {
-				Dialogs.showErrorMessage(resources.getString("error"), resources.getString("error.gui-loading-failed"));
-				logger.error("Unable to load extension interface FXML", e);
-			}
-		}
-		predictionStage.show();
-//        Device device = Device.of("GPU", 1);
-//        logger.info("GPU Device: {}", device.toString());
-	}
-
-	/**
-	 * Creating a new stage with a JavaFX FXML interface.
-	 */
-    private void createActiveLearningStage() {
-        if(!ErrorHandling.isPredictionsPresent()){
-            return;
-        }
-
-        if (activeLearningStage == null) {
-            try {
-                activeLearningStage = new Stage();
-                activeLearningController = ActiveLearningController.createInstance();
-                Scene scene = new Scene(activeLearningController);
-                scene.setOnKeyPressed(event -> {
-                    if(event.getCode() == KeyCode.A){
-                        activeLearningController.fetchPrevious();
-                    }
-                    if(event.getCode() == KeyCode.D){
-                        activeLearningController.fetchNextPredictions();
-                    }
-                });
-                activeLearningStage.initOwner(QuPathGUI.getInstance().getStage());
-                activeLearningStage.setTitle(resources.getString("stage.title"));
-                activeLearningStage.setScene(scene);
-                activeLearningStage.setResizable(false);
-            } catch (IOException e) {
-                Dialogs.showErrorMessage(resources.getString("error"), resources.getString("error.gui-loading-failed"));
-                logger.error("Unable to load extension interface FXML", e);
-            }
-        }
-
-        activeLearningController.setup();
-        activeLearningStage.show();
+    private void registerMouseClicksOnPredictionBoxes() {
+//        PathObjectSelectionModel selectionModel = QuPathGUI.getInstance().getImageData().getHierarchy().getSelectionModel();
+//
+//        selectionModel.addPathObjectSelectionListener(new PathObjectSelectionListener() {
+//            @Override
+//            public void selectedPathObjectChanged(PathObject pathObjectSelected, PathObject previousObject, Collection<PathObject> allSelected) {
+//                logger.info("Newly selected object from the main window: {}", pathObjectSelected.getID());
+//            }
+//        });
+//        QuPathGUI.getInstance().getViewer().addViewerListener(new QuPathViewerListener() {
+//
+//            @Override
+//            public void imageDataChanged(QuPathViewer viewer, ImageData<BufferedImage> imageDataOld, ImageData<BufferedImage> imageDataNew) {
+//
+//            }
+//
+//            @Override
+//            public void visibleRegionChanged(QuPathViewer viewer, Shape shape) {
+//
+//            }
+//
+//            @Override
+//            public void selectedObjectChanged(QuPathViewer viewer, PathObject pathObjectSelected) {
+//                if(!(pathObjectSelected == null)) logger.info("Newly selected object from main window: {}", pathObjectSelected.getID());
+//            }
+//
+//            @Override
+//            public void viewerClosed(QuPathViewer viewer) {
+//
+//            }
+//        });
     }
 
     @Override

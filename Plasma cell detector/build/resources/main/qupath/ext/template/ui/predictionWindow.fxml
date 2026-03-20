@@ -36,6 +36,11 @@
                   </VBox.margin>
                </HBox>
                 <Button fx:id="makePredictionButton" disable="true" mnemonicParsing="false" onMouseClicked="#handlePrediction" text="Make prediction" />
+               <Button fx:id="activeLearningButton" mnemonicParsing="false" onMouseClicked="#openActiveLearningWindow" prefWidth="103.0" text="Active learning">
+                  <VBox.margin>
+                     <Insets top="10.0" />
+                  </VBox.margin>
+               </Button>
                <Label fx:id="annotationProcessingLabel">
                   <padding>
                      <Insets bottom="5.0" top="50.0" />
@@ -47,7 +52,7 @@
                   </VBox.margin>
                </ProgressBar>
                <Label fx:id="percentLabel" />
-               <Button fx:id="viewResults" mnemonicParsing="false" onMouseClicked="#openResultsScene" text="View results" />
+               <Button fx:id="viewSummary" mnemonicParsing="false" onMouseClicked="#openSummaryScene" text="Summary" />
              </children>
           </VBox>
        </children>

@@ -1,8 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="TranslatorTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-02-13T10:08:56.841Z" hostname="JON" time="0.218">
+<testsuite name="TranslatorTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-03-11T07:24:23.778Z" hostname="JON" time="0.266">
   <properties/>
-  <testcase name="testNMSAcrossBoxesWithIOUThreshold30()" classname="TranslatorTest" time="0.218"/>
-  <system-out><![CDATA[[Detection[className=plasma cell, probability=0.9, boundingBox={"rect":[0.140625,0.140625,0.171875,0.171875]}], Detection[className=plasma cell, probability=0.8, boundingBox={"rect":[0.03125,0.03125,0.0625,0.0625]}]]
+  <testcase name="testIOUOfBoxBInsideBoxA()" classname="TranslatorTest" time="0.195"/>
+  <testcase name="testIOUOfMoreThan50()" classname="TranslatorTest" time="0.004"/>
+  <testcase name="testNMSAcrossThreeOverlappingBoxesWithIOUThreshold05()" classname="TranslatorTest" time="0.002"/>
+  <testcase name="testNMSAcrossThreeOverlappingBoxesAndThreeAdditionalOverlappingBoxesWithIOUThreshold05()" classname="TranslatorTest" time="0.054"/>
+  <testcase name="testIOUOf28()" classname="TranslatorTest" time="0.001"/>
+  <testcase name="testIOUOf33()" classname="TranslatorTest" time="0.0"/>
+  <testcase name="testIOUOf50()" classname="TranslatorTest" time="0.0"/>
+  <testcase name="testNMSAcrossBoxesWithIOUThreshold30()" classname="TranslatorTest" time="0.001"/>
+  <testcase name="testIOUOfBoxAInsideBoxB()" classname="TranslatorTest" time="0.0"/>
+  <testcase name="testIOUOf0WithTouchingCorner()" classname="TranslatorTest" time="0.0"/>
+  <testcase name="testIOUOf0()" classname="TranslatorTest" time="0.0"/>
+  <testcase name="testIOUOf1()" classname="TranslatorTest" time="0.001"/>
+  <testcase name="testIOUOf0WithTouchingEdge()" classname="TranslatorTest" time="0.001"/>
+  <testcase name="testIOUOfBoxWithNegativeCoordinates()" classname="TranslatorTest" time="0.0"/>
+  <system-out><![CDATA[[Detection[className=plasma cell, probability=0.9, boundingBox={"rect":[0.140625,0.140625,0.171875,0.171875]}], Detection[className=plasma cell, probability=0.8, boundingBox={"rect":[0.03125,0.03125,0.0625,0.0625]}], Detection[className=plasma cell, probability=0.6, boundingBox={"rect":[0.046875,0.03125,0.078125,0.0625]}], Detection[className=plasma cell, probability=0.5, boundingBox={"rect":[0.046875,0.03125,0.0625,0.0625]}]]
+[Detection[className=plasma cell, probability=0.9, boundingBox={"rect":[0.140625,0.140625,0.171875,0.171875]}], Detection[className=plasma cell, probability=0.8, boundingBox={"rect":[0.03125,0.03125,0.0625,0.0625]}]]
 ]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

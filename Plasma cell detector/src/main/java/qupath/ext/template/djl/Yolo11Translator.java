@@ -14,7 +14,13 @@ import org.slf4j.LoggerFactory;
 
 import java.util.*;
 
+/**
+ * A translator that performs pre- and post-processing steps in relation to model inference. The expected input to
+ * pre-processing is an image of ai.djl.modality.cv package and the expected output of post-processing is a
+ * collection of detected objects consisting of class name, bounding box and class probabilities
+ */
 public class Yolo11Translator implements Translator<Image, DetectedObjects> {
+
     /**
      * variable used to keep reference of expected image dimensions
      */
@@ -35,15 +41,15 @@ public class Yolo11Translator implements Translator<Image, DetectedObjects> {
      */
     private final float iouThreshold;
 
-    private long startTime;
+//    private long startTime;
+//
+//    private long stopTime;
+//
+//    private ArrayList<Long> inferenceTimes = new ArrayList<>();
 
-    private long stopTime;
-
-    private ArrayList<Long> inferenceTimes = new ArrayList<>();
-
-    public ArrayList<Long> getInferenceTimes(){
-        return inferenceTimes;
-    }
+//    public ArrayList<Long> getInferenceTimes(){
+//        return inferenceTimes;
+//    }
 
     public Yolo11Translator(float confThreshold, float iouThreshold, int imageDimensions){
         this.confThreshold = confThreshold;
@@ -53,33 +59,36 @@ public class Yolo11Translator implements Translator<Image, DetectedObjects> {
 
     /**
      * Receives image to process along with translator context
-     * Returns NDList of image
+     *
+     * @param translatorContext context properties such as NDManager
+     * @param image image to be processed
+     * @return NDList image data in appropriate data structure
      */
     @Override
     public NDList processInput(TranslatorContext translatorContext, Image image) throws Exception {
-        logger.info("NDManager device: {}", translatorContext.getNDManager().getDevice());
         // Need to convert image data to NDArray -> shape will be (width, height, channels) = (640, 640, 3)
         NDArray imageValuesArray = image.toNDArray(translatorContext.getNDManager());
 
         // The model expects normalized pixel values and the shape (channels, width, height)
         imageValuesArray = imageValuesArray.div(255f).transpose(2, 0, 1);
 
-        logger.info("Device for array in pre-processing: {}", imageValuesArray.getDevice());
-
-        startTime = System.nanoTime();
+//        startTime = System.nanoTime();
         // Return the expected data structure of NDList
         return new NDList(imageValuesArray);
     }
 
     /**
      * Receives list of ALL predictions made by model
-     * Returns list of detections AFTER running NMS and filtering based on conf threshold
+     *
+     * @param translatorContext context properties
+     * @param ndList all predictions made by model
+     * @return all predictions left after NMS and confidence filtering
      */
     @Override
     public DetectedObjects processOutput(TranslatorContext translatorContext, NDList ndList) throws Exception {
-        stopTime = System.nanoTime();
-        inferenceTimes.add((stopTime - startTime));
-        logger.info("Inference time: {}", (stopTime - startTime));
+//        stopTime = System.nanoTime();
+//        inferenceTimes.add((stopTime - startTime));
+//        logger.info("Inference time: {}", (stopTime - startTime));
         ArrayList<String> classNames = new ArrayList<>(); // holds class names (only one for this model)
         ArrayList<BoundingBox> boundingBoxes = new ArrayList<>(); // bounding box coordinates, expressed through rectangle class
         ArrayList<Double> probabilities = new ArrayList<>(); // probability for the specific prediction
@@ -87,7 +96,7 @@ public class Yolo11Translator implements Translator<Image, DetectedObjects> {
         // https://javadoc.io/static/ai.djl/api/0.4.1/index.html?ai/djl/ndarray/NDList.html
         NDArray array = ndList.singletonOrThrow(); // fetch the array containing predictions
 
-        logger.info("Device for array in post-processing: {}", array.getDevice());
+        logger.info("Shape of input list: {}", array.getShape());
         // Perform non-maximum suppression on detection list
         ArrayList<Detection> finalPredictions = NMS(processPredictions(array));
 
@@ -104,20 +113,36 @@ public class Yolo11Translator implements Translator<Image, DetectedObjects> {
 
     private ArrayList<Detection> processPredictions(NDArray array){
         ArrayList<Detection> allDetections = new ArrayList<>();
-        int numberOfPredictions = (int) array.getShape().get(1); // get the number of predictions (8400 for instance)
+        //int numberOfPredictions = (int) array.getShape().get(1); // get the number of predictions (8400 for instance)
 
         float[][] predictions = new float[5][(int) array.getShape().get(1)];
         for (int row = 0; row < 5; row++) {
             predictions[row] = array.get(row).toFloatArray();
         }
 
-        numberOfPredictions = predictions[0].length;
-        logger.info("Length of temp array: {}", predictions.length);
-        logger.info("Shape of input array: {}", array.getShape());
+//        float[][] predictions = new float[(int) array.getShape().get(0)][(int) array.getShape().get(1)];
+//        for (int row = 0; row < array.getShape().get(1); row++) {
+//            predictions[row] = array.get(row).toFloatArray();
+//        }
+//
+//        logger.info("Array for YOLOv10: {}", predictions.length);
+//        for (float[] prediction : predictions) {
+//            if (prediction[4] > 0.4) {
+//                logger.info("Array for YOLOv10: {}", prediction);
+//            }
+//        }
+        int numberOfPredictions = predictions[0].length;
+//        logger.info("Length of temp array: {}", predictions.length);
+//        logger.info("Shape of input array: {}", array.getShape());
+//        for(int i = 0; i < 300; i++){
+//            if(array.get(i).get(4).getFloat() > 0.3){
+//                logger.info("Get first row: {}", array.get(i));
+//            }
+//        }
+//
+//        logger.info("Device for array in process predictions: {}", array.getDevice());
 
-        logger.info("Device for array in process predictions: {}", array.getDevice());
-
-        // iterate over each prediction (5 rows x 8400 columns)
+        // iterate over each prediction (5 rows x 8400 columns for model trained on 640x640)
         // format for each prediction -> objectCenterX, objectCenterY, boxWidth, boxHeight
         for(int i = 0; i < numberOfPredictions; i++){
             if(predictions[4][i] > confThreshold){ // the fifth row (index 4) contains all probabilities
